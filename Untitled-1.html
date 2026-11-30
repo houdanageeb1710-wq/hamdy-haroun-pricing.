@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة إخوة حمدي هارون لشيش الحصيرة — منظومة المقايسات والتحضيرات</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- html2canvas لالتقاط صورة التقرير اليومي -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Firebase SDK (Compat v10.12.2) للعمل المباشر على GitHub Pages -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+        .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- ===================================================================== -->
+    <!-- 1. شاشة الدخول المباشرة (ثابتة 100% في HTML للظهور الفوري الدائم)     -->
+    <!-- ===================================================================== -->
+    <section id="loginScreen" class="min-h-screen bg-gradient-to-br from-[#0F172A] via-slate-900 to-[#0B1120] flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 border border-slate-100 fade-in space-y-6">
+            
+            <!-- رأس شاشة الدخول + مؤشر السحابة -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0F172A] to-slate-800 text-[#F59E0B] flex items-center justify-center text-xl shadow-md shrink-0">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-black text-lg sm:text-xl text-[#0F172A] leading-tight">شركة إخوة حمدي هارون لشيش الحصيرة</h1>
+                        <p class="text-xs font-bold text-slate-500 mt-0.5">اختر اسمك للدخول الفوري إلى منظومة المقايسات والتحضيرات</p>
+                    </div>
+                </div>
+
+                <!-- مؤشر حالة الاتصال بالسحابة -->
+                <div id="loginCloudBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-center shrink-0">
+                    <span id="loginCloudDot" class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+                    <span id="loginCloudText">متصل بالسحابة 🟢</span>
+                </div>
+            </div>
+
+            <!-- بطاقات الأسماء الأربعة (مكتوبة ثابتة في HTML لضمان ظهورها الفوري دائماً) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                
+                <!-- 1. بطاقة هدى -->
+                <button type="button" onclick="enterProfile('هدى')"
+                    class="group text-right p-5 rounded-3xl border-2 border-pink-200 hover:border-pink-600 bg-pink-50/40 hover:bg-pink-50/80 transition-all duration-200 shadow-xs hover:shadow-lg flex items-center justify-between gap-4 cursor-pointer">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-14 h-14 rounded-2xl bg-pink-600 text-white font-black text-2xl flex items-center justify-center shadow-sm group-hover:scale-105 transition shrink-0">
+                            هـ
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-black text-xl text-[#0F172A]">هدى</span>
+                                <span class="text-xs font-mono font-extrabold px-2 py-0.5 rounded-lg bg-white text-pink-700 border border-pink-200">#H1</span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-600 block mt-1">موظفة مبيعات ومقايسات</span>
+                        </div>
+                    </div>
+                    <span class="w-9 h-9 rounded-full bg-white text-pink-600 group-hover:bg-pink-600 group-hover:text-white flex items-center justify-center transition shrink-0 shadow-2xs">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </span>
+                </button>
+
+                <!-- 2. بطاقة يوسف -->
+                <button type="button" onclick="enterProfile('يوسف')"
+                    class="group text-right p-5 rounded-3xl border-2 border-sky-200 hover:border-sky-600 bg-sky-50/40 hover:bg-sky-50/80 transition-all duration-200 shadow-xs hover:shadow-lg flex items-center justify-between gap-4 cursor-pointer">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-14 h-14 rounded-2xl bg-sky-600 text-white font-black text-2xl flex items-center justify-center shadow-sm group-hover:scale-105 transition shrink-0">
+                            ي
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-black text-xl text-[#0F172A]">يوسف</span>
+                                <span class="text-xs font-mono font-extrabold px-2 py-0.5 rounded-lg bg-white text-sky-700 border border-sky-200">#Y2</span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-600 block mt-1">موظف مبيعات ومقايسات</span>
+                        </div>
+                    </div>
+                    <span class="w-9 h-9 rounded-full bg-white text-sky-600 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center transition shrink-0 shadow-2xs">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </span>
+                </button>
+
+                <!-- 3. بطاقة إيمان -->
+                <button type="button" onclick="enterProfile('إيمان')"
+                    class="group text-right p-5 rounded-3xl border-2 border-emerald-200 hover:border-emerald-600 bg-emerald-50/40 hover:bg-emerald-50/80 transition-all duration-200 shadow-xs hover:shadow-lg flex items-center justify-between gap-4 cursor-pointer">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white font-black text-2xl flex items-center justify-center shadow-sm group-hover:scale-105 transition shrink-0">
+                            إ
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-black text-xl text-[#0F172A]">إيمان</span>
+                                <span class="text-xs font-mono font-extrabold px-2 py-0.5 rounded-lg bg-white text-emerald-700 border border-emerald-200">#E3</span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-600 block mt-1">موظفة مبيعات ومقايسات</span>
+                        </div>
+                    </div>
+                    <span class="w-9 h-9 rounded-full bg-white text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center transition shrink-0 shadow-2xs">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </span>
+                </button>
+
+                <!-- 4. بطاقة م. حمدي هارون (المدير العام) -->
+                <button type="button" onclick="enterProfile('م. حمدي هارون')"
+                    class="group text-right p-5 rounded-3xl border-2 border-amber-400 hover:border-[#0F172A] bg-gradient-to-l from-amber-50 to-amber-100/70 hover:from-amber-100 hover:to-amber-200/70 transition-all duration-200 shadow-sm hover:shadow-lg flex items-center justify-between gap-4 cursor-pointer">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-14 h-14 rounded-2xl bg-[#0F172A] text-[#F59E0B] font-black text-2xl flex items-center justify-center shadow-md group-hover:scale-105 transition shrink-0">
+                            <i class="fa-solid fa-crown text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-black text-lg sm:text-xl text-[#0F172A]">م. حمدي هارون</span>
+                                <span class="text-xs font-mono font-extrabold px-2 py-0.5 rounded-lg bg-[#0F172A] text-[#F59E0B]">#M0</span>
+                            </div>
+                            <span class="text-xs font-extrabold text-amber-900 block mt-1">المدير العام</span>
+                        </div>
+                    </div>
+                    <span class="w-9 h-9 rounded-full bg-[#0F172A] text-[#F59E0B] group-hover:scale-110 flex items-center justify-center transition shrink-0 shadow-xs">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </span>
+                </button>
+
+            </div>
+
+            <!-- تذييل مبسط لشاشة الدخول -->
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-400">
+                <span>مزامنة فورية بين جميع الأجهزة</span>
+                <span>خصوصية كاملة لكل موظف</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. واجهة التطبيق الرئيسية (تظهر بعد اختيار الاسم)                     -->
+    <!-- ===================================================================== -->
+    <div id="appWorkspace" class="hidden min-h-screen flex-col">
+
+        <!-- الشريط العلوي -->
+        <header class="bg-[#0F172A] text-white sticky top-0 z-30 shadow-lg border-b border-slate-800">
+            <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                
+                <!-- هوية الشركة -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#F59E0B] to-amber-600 text-[#0F172A] flex items-center justify-center text-lg shadow-md shrink-0">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-black text-sm sm:text-base text-white leading-tight">شركة إخوة حمدي هارون لشيش الحصيرة</h2>
+                        <div class="flex items-center gap-2 mt-0.5">
+                            <span id="appCloudStatus" class="text-[11px] font-bold text-emerald-400">متصل بالسحابة 🟢</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم: مركز التنبيهات + تبديل المستخدم -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- زر مركز التنبيهات الجماعية للجميع -->
+                    <button type="button" onclick="openAlertsModal()"
+                        class="relative flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-extrabold transition cursor-pointer">
+                        <i class="fa-solid fa-bell text-sm"></i>
+                        <span class="hidden sm:inline">مركز التنبيهات 🔔</span>
+                        <span id="unreadAlertsBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-600 text-white animate-pulse">0</span>
+                    </button>
+
+                    <!-- بطاقة المستخدم الحالي + زر العودة للأسماء الأربعة -->
+                    <button type="button" onclick="switchBackToLogin()"
+                        title="العودة لشاشة الأسماء الأربعة وتبديل المستخدم"
+                        class="flex items-center gap-2.5 pl-3 pr-2 py-1.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition cursor-pointer">
+                        <span id="activeUserAvatar" class="w-7 h-7 rounded-xl bg-pink-600 text-white font-black text-xs flex items-center justify-center">هـ</span>
+                        <div class="text-right leading-tight">
+                            <div class="flex items-center gap-1.5">
+                                <span id="activeUserName" class="text-xs font-extrabold">هدى</span>
+                                <span id="activeUserCode" class="text-[10px] font-mono bg-amber-500/20 text-[#F59E0B] px-1.5 rounded">#H1</span>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-amber-300 mr-1 flex items-center gap-1">
+                            <span>تبديل</span>
+                            <i class="fa-solid fa-right-from-bracket text-[10px]"></i>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- منطقة الإشعارات الفورية المنبثقة (Toast Banner) -->
+        <div id="toastContainer" class="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-50 space-y-2 pointer-events-none"></div>
+
+        <!-- ================================================================= -->
+        <!-- 3. شاشة الموظف (هدى / يوسف / إيمان) — خصوصية تامة 100%           -->
+        <!-- ================================================================= -->
+        <main id="staffView" class="hidden max-w-6xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+            
+            <!-- شريط الترحيب واختيار التاريخ -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 id="staffWelcomeTitle" class="font-black text-base sm:text-lg text-[#0F172A]">أهلاً بك يا هدى</h3>
+                    <p class="text-xs font-bold text-slate-500">سجلّك الخاص محمي بخصوصية تامة — لا يظهر إلا لك وللمدير العام</p>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2 self-start sm:self-center">
+                    <i class="fa-regular fa-calendar text-[#0F172A] text-sm"></i>
+                    <label for="staffSelectedDate" class="text-xs font-extrabold text-slate-600">التاريخ:</label>
+                    <input type="date" id="staffSelectedDate" onchange="renderStaffDashboard()"
+                        class="bg-transparent text-xs sm:text-sm font-black text-[#0F172A] focus:outline-none cursor-pointer">
+                </div>
+            </div>
+
+            <!-- بطاقات ملخص اليوم للموظف (5 بطاقات + شريط تارجت الـ 5 مقايسات) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+                <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-xs">
+                    <span class="text-xs font-bold text-slate-500 block">مقايسات اليوم</span>
+                    <div class="flex items-center justify-between mt-1.5">
+                        <span id="stCardEstCount" class="text-2xl sm:text-3xl font-black text-[#0F172A]">0</span>
+                        <span class="w-9 h-9 rounded-xl bg-slate-100 text-[#0F172A] flex items-center justify-center"><i class="fa-solid fa-calculator"></i></span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-4 border border-sky-200 shadow-xs">
+                    <span class="text-xs font-bold text-sky-700 block">تحضيرات اليوم</span>
+                    <div class="flex items-center justify-between mt-1.5">
+                        <span id="stCardPrepCount" class="text-2xl sm:text-3xl font-black text-sky-700">0</span>
+                        <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center"><i class="fa-solid fa-hammer"></i></span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-4 border border-amber-200 shadow-xs">
+                    <span class="text-xs font-bold text-amber-800 block">إجمالي الفتحات</span>
+                    <div class="flex items-center justify-between mt-1.5">
+                        <span id="stCardOpenings" class="text-2xl sm:text-3xl font-black text-amber-700">0</span>
+                        <span class="w-9 h-9 rounded-xl bg-amber-50 text-[#F59E0B] flex items-center justify-center"><i class="fa-solid fa-border-all"></i></span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-4 border border-indigo-200 shadow-xs">
+                    <span class="text-xs font-bold text-indigo-800 block">المساحة الكلية (م²)</span>
+                    <div class="flex items-center justify-between mt-1.5">
+                        <span id="stCardArea" class="text-2xl sm:text-3xl font-black text-indigo-700">0</span>
+                        <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-ruler-combined"></i></span>
+                    </div>
+                </div>
+
+                <div class="col-span-2 sm:col-span-1 bg-white rounded-3xl p-4 border-2 border-emerald-300 shadow-xs space-y-2">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-extrabold text-emerald-800 block">المنفذة اليوم (التارجت 5)</span>
+                            <div class="flex items-baseline gap-1.5 mt-0.5">
+                                <span id="stCardExecCount" class="text-2xl sm:text-3xl font-black text-[#10B981]">0</span>
+                                <span class="text-xs font-bold text-slate-400">/ 5</span>
+                            </div>
+                        </div>
+                        <span class="w-9 h-9 rounded-xl bg-emerald-50 text-[#10B981] flex items-center justify-center"><i class="fa-solid fa-trophy"></i></span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="stTargetBar" class="h-full bg-[#10B981] rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- نموذج التسجيل السريع للموظف -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs">
+                <form id="staffEntryForm" onsubmit="submitStaffRecord(event)" class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-[#0F172A] text-[#F59E0B] flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-plus"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-black text-sm text-[#0F172A]">تسجيل عملية جديدة</h4>
+                                <p class="text-[11px] font-bold text-slate-400">عند تسجيل "تحضير" لعميل له مقايسة مفتوحة، تُغلق وتُحتسب منفذة تلقائياً</p>
+                            </div>
+                        </div>
+
+                        <!-- اختيار نوع العملية: مقايسة أو تحضير -->
+                        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-2xl w-full sm:w-auto">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="recordType" value="مقايسة" checked onchange="updateEntryFormUI()" class="peer sr-only">
+                                <div class="text-center px-5 py-2 rounded-xl text-xs font-extrabold text-slate-600 peer-checked:bg-[#0F172A] peer-checked:text-[#F59E0B] shadow-2xs transition">
+                                    <i class="fa-solid fa-calculator ml-1.5"></i>مقايسة
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="recordType" value="تحضير" onchange="updateEntryFormUI()" class="peer sr-only">
+                                <div class="text-center px-5 py-2 rounded-xl text-xs font-extrabold text-slate-600 peer-checked:bg-[#10B981] peer-checked:text-white shadow-2xs transition">
+                                    <i class="fa-solid fa-hammer ml-1.5"></i>تحضير
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                        <div id="entryClientCol" class="sm:col-span-5 transition-all">
+                            <label for="entryClientName" class="block text-xs font-extrabold text-slate-700 mb-1">اسم العميل <span class="text-rose-500">*</span></label>
+                            <input type="text" id="entryClientName" required autocomplete="off" list="openClientsSuggestions"
+                                placeholder="اكتب اسم العميل..."
+                                class="w-full bg-slate-50 border border-slate-300 rounded-2xl px-4 py-2.5 text-sm font-bold text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F172A]">
+                            <datalist id="openClientsSuggestions"></datalist>
+                        </div>
+
+                        <div id="entryOpeningsCol" class="sm:col-span-2 transition-all">
+                            <label for="entryOpenings" class="block text-xs font-extrabold text-slate-700 mb-1">عدد الفتحات <span class="text-rose-500">*</span></label>
+                            <input type="number" id="entryOpenings" required min="1" max="500" inputmode="numeric"
+                                placeholder="مثال: 4"
+                                class="w-full bg-slate-50 border border-slate-300 rounded-2xl px-3.5 py-2.5 text-sm font-black text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F172A]">
+                        </div>
+
+                        <div id="entryAreaCol" class="sm:col-span-2 transition-all">
+                            <label for="entryArea" class="block text-xs font-extrabold text-slate-700 mb-1">المساحة الكلية (م²)</label>
+                            <input type="number" id="entryArea" min="0" step="0.01" inputmode="decimal"
+                                placeholder="مثال: 18.5"
+                                class="w-full bg-slate-50 border border-slate-300 rounded-2xl px-3.5 py-2.5 text-sm font-black text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F172A]">
+                        </div>
+
+                        <div id="entrySubmitCol" class="sm:col-span-3 transition-all">
+                            <button type="submit" id="entrySubmitBtn"
+                                class="w-full py-2.5 px-4 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-[#F59E0B] font-extrabold text-sm shadow transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-check"></i>
+                                <span id="entrySubmitLabel">حفظ المقايسة</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- جدول سجلات الموظف الخاصة -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="setStaffScope('date')" id="stScopeDateBtn"
+                            class="px-4 py-1.5 rounded-xl text-xs font-extrabold bg-[#0F172A] text-[#F59E0B] transition cursor-pointer">
+                            سجلات التاريخ المحدد
+                        </button>
+                        <button type="button" onclick="setStaffScope('all')" id="stScopeAllBtn"
+                            class="px-4 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:text-[#0F172A] transition cursor-pointer">
+                            كل سجلاتي السابقة
+                        </button>
+                    </div>
+                    <div class="relative w-full sm:w-64">
+                        <input type="text" id="staffSearchInput" oninput="renderStaffDashboard()"
+                            placeholder="بحث في عملائك..."
+                            class="w-full bg-slate-50 border border-slate-200 rounded-2xl pr-9 pl-3 py-2 text-xs font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F172A]">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 absolute right-3 top-2.5 text-xs"></i>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-500">
+                                <th class="py-3.5 px-4">اسم العميل</th>
+                                <th class="py-3.5 px-3 text-center">العملية</th>
+                                <th class="py-3.5 px-3 text-center">عدد الفتحات</th>
+                                <th class="py-3.5 px-3 text-center">المساحة الكلية (م²)</th>
+                                <th class="py-3.5 px-3">التاريخ</th>
+                                <th class="py-3.5 px-3">حالة التنفيذ</th>
+                                <th class="py-3.5 px-4 text-left">حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffRecordsTableBody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- 4. شاشة المدير العام (م. حمدي هارون)                              -->
+        <!-- ================================================================= -->
+        <main id="managerView" class="hidden max-w-6xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+            
+            <!-- شريط التنقل الخاص بالمدير + أدوات التصدير والمشاركة -->
+            <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="switchManagerTab('daily')" id="mgrTabDaily"
+                        class="px-4 py-2 rounded-2xl text-xs font-extrabold bg-[#0F172A] text-[#F59E0B] shadow-xs transition cursor-pointer">
+                        <i class="fa-solid fa-gauge-high ml-1.5"></i>متابعة اليوم والفريق
+                    </button>
+                    <button type="button" onclick="switchManagerTab('monthly')" id="mgrTabMonthly"
+                        class="px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                        <i class="fa-solid fa-calendar-days ml-1.5"></i>التقرير الشهري والتراكمي
+                    </button>
+                    <button type="button" onclick="openAlertsModal()"
+                        class="px-4 py-2 rounded-2xl text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+                        <i class="fa-solid fa-bell ml-1.5 text-[#F59E0B]"></i>مركز التنبيهات 🔔
+                    </button>
+                </div>
+
+                <!-- أزرار التصدير والمشاركة -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="saveDailyReportImage()" id="btnSaveReportImg"
+                        class="flex items-center gap-2 px-4 py-2 rounded-2xl bg-[#F59E0B] hover:bg-amber-400 text-[#0F172A] text-xs font-black shadow-xs transition cursor-pointer">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>حفظ صورة التقرير اليومي</span>
+                    </button>
+                    <button type="button" onclick="exportRecordsToCsv()"
+                        class="flex items-center gap-2 px-4 py-2 rounded-2xl bg-[#10B981] hover:bg-emerald-600 text-white text-xs font-black shadow-xs transition cursor-pointer">
+                        <i class="fa-solid fa-file-excel"></i>
+                        <span>تصدير Excel (.csv)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- تبويب (1): متابعة اليوم والفريق -->
+            <div id="mgrDailySection" class="space-y-6">
+                
+                <!-- منطقة التقاط صورة التقرير اليومي -->
+                <div id="dailyReportCaptureBox" class="bg-[#0F172A] text-white rounded-3xl p-5 sm:p-7 shadow-xl border border-slate-800 space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-2xl bg-[#F59E0B]/20 text-[#F59E0B] flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-crown"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-black text-base sm:text-lg text-white">تقرير المتابعة اليومي — م. حمدي هارون</h3>
+                                <p id="mgrDailyDateLabel" class="text-xs text-slate-400 mt-0.5"></p>
+                            </div>
+                        </div>
+
+                        <div data-html2canvas-ignore="true" class="flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-2xl px-3.5 py-2 self-start sm:self-center">
+                            <label for="mgrSelectedDate" class="text-xs font-bold text-slate-300">تاريخ التقرير:</label>
+                            <input type="date" id="mgrSelectedDate" onchange="renderManagerDashboard()"
+                                class="bg-transparent text-xs sm:text-sm font-black text-[#F59E0B] focus:outline-none cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- بطاقات ملخص اليوم الإجمالية (5 بطاقات) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                        <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4">
+                            <span class="text-xs font-bold text-slate-400 block">إجمالي المقايسات</span>
+                            <span id="mgrSumEst" class="text-2xl sm:text-3xl font-black text-white mt-1 block">0</span>
+                        </div>
+                        <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4">
+                            <span class="text-xs font-bold text-sky-300 block">إجمالي التحضيرات</span>
+                            <span id="mgrSumPrep" class="text-2xl sm:text-3xl font-black text-sky-400 mt-1 block">0</span>
+                        </div>
+                        <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4">
+                            <span class="text-xs font-bold text-amber-300 block">إجمالي الفتحات</span>
+                            <span id="mgrSumOpenings" class="text-2xl sm:text-3xl font-black text-[#F59E0B] mt-1 block">0</span>
+                        </div>
+                        <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4">
+                            <span class="text-xs font-bold text-indigo-300 block">المساحة الكلية (م²)</span>
+                            <span id="mgrSumArea" class="text-2xl sm:text-3xl font-black text-indigo-300 mt-1 block">0</span>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 bg-emerald-950/70 border border-emerald-500/40 rounded-2xl p-4">
+                            <span class="text-xs font-bold text-emerald-300 block">إجمالي المنفذة ✅</span>
+                            <span id="mgrSumExec" class="text-2xl sm:text-3xl font-black text-[#10B981] mt-1 block">0</span>
+                        </div>
+                    </div>
+
+                    <!-- بطاقات تفصيلية لكل موظف اليوم (هدى، يوسف، إيمان) -->
+                    <div>
+                        <h4 class="text-xs font-extrabold text-slate-400 mb-3">تفصيل أداء الموظفين في التاريخ المحدد</h4>
+                        <div id="mgrStaffDailyCards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+                    </div>
+                </div>
+
+                <!-- جدول السجلات التفصيلي مع فلترة الموظفين والتاريخ -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+                    <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-xs font-extrabold text-slate-500 ml-1">تصفية الموظف:</span>
+                            <button type="button" onclick="setMgrEmployeeFilter('all')" id="mgrEmpAll"
+                                class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#0F172A] text-white transition cursor-pointer">الكل</button>
+                            <button type="button" onclick="setMgrEmployeeFilter('هدى')" id="mgrEmpHoda"
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-50 text-pink-700 border border-pink-200 transition cursor-pointer">هدى</button>
+                            <button type="button" onclick="setMgrEmployeeFilter('يوسف')" id="mgrEmpYoussef"
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200 transition cursor-pointer">يوسف</button>
+                            <button type="button" onclick="setMgrEmployeeFilter('إيمان')" id="mgrEmpEman"
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 transition cursor-pointer">إيمان</button>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <select id="mgrDateScopeSelect" onchange="renderManagerDashboard()"
+                                class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-extrabold text-[#0F172A] focus:outline-none">
+                                <option value="selectedDate">عرض سجلات التاريخ المحدد</option>
+                                <option value="allDates">عرض جميع السجلات (كل الأيام)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-500">
+                                    <th class="py-3.5 px-4">الموظف</th>
+                                    <th class="py-3.5 px-3">اسم العميل</th>
+                                    <th class="py-3.5 px-3 text-center">العملية</th>
+                                    <th class="py-3.5 px-3 text-center">الفتحات</th>
+                                    <th class="py-3.5 px-3 text-center">المساحة (م²)</th>
+                                    <th class="py-3.5 px-3">التاريخ</th>
+                                    <th class="py-3.5 px-3">حالة التنفيذ</th>
+                                    <th class="py-3.5 px-4 text-left">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mgrRecordsTableBody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تبويب (2): التقرير الشهري والتراكمي -->
+            <div id="mgrMonthlySection" class="hidden space-y-6">
+                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+                    <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+                        <span class="w-10 h-10 rounded-2xl bg-[#0F172A] text-[#F59E0B] flex items-center justify-center text-base">
+                            <i class="fa-solid fa-chart-column"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-black text-base sm:text-lg text-[#0F172A]">التقرير الشهري والتراكمي</h3>
+                            <p class="text-xs font-bold text-slate-500">جدول رأسي مرتب بالشهور والسنوات مع إحصائيات كل موظف وإمكانية استعراض أسماء عملاء كل شهر</p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0F172A] text-white text-[11px] sm:text-xs font-extrabold">
+                                    <th class="py-3.5 px-4">الشهر والسنة</th>
+                                    <th class="py-3.5 px-3">الموظف</th>
+                                    <th class="py-3.5 px-3 text-center">المقايسات</th>
+                                    <th class="py-3.5 px-3 text-center">التحضيرات</th>
+                                    <th class="py-3.5 px-3 text-center">الفتحات</th>
+                                    <th class="py-3.5 px-3 text-center">المساحة الكلية (م²)</th>
+                                    <th class="py-3.5 px-3 text-center">المنفذة ✅</th>
+                                    <th class="py-3.5 px-4 text-center">تفاصيل العملاء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mgrMonthlyVerticalBody" class="divide-y divide-slate-200"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. نافذة مركز التنبيهات الجماعية (تظهر للجميع: هدى، يوسف، إيمان، المدير) -->
+    <!-- ===================================================================== -->
+    <div id="alertsModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-xl w-full p-5 sm:p-6 border border-slate-100 fade-in my-auto space-y-4">
+            <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-2xl bg-amber-100 text-[#F59E0B] flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bell"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-black text-base sm:text-lg text-[#0F172A]">مركز التنبيهات 🔔</h3>
+                        <p class="text-xs font-bold text-slate-500">تنبيهات كسر التارجت (فوق 5 مقايسات) وتذكير الساعة 5:00 مساءً للجميع</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeAlertsModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- زر اختبار فحص الساعة 5:00 م -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                <span class="text-xs font-bold text-slate-600">فحص نشاط اليوم (الساعة 5:00 م):</span>
+                <button type="button" onclick="runFivePmCheck(true)"
+                    class="px-3.5 py-1.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-[#F59E0B] text-xs font-extrabold transition cursor-pointer">
+                    <i class="fa-solid fa-clock ml-1"></i>فحص الساعة 5:00 م الآن
+                </button>
+            </div>
+
+            <div id="alertsModalList" class="max-h-80 overflow-y-auto space-y-2.5"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 6. نافذة تفاصيل عملاء الشهر للمدير العام                              -->
+    <!-- ===================================================================== -->
+    <div id="monthClientsModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-5 sm:p-6 border border-slate-100 fade-in my-auto space-y-4">
+            <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                <div>
+                    <h3 id="monthClientsModalTitle" class="font-black text-base sm:text-lg text-[#0F172A]">تفاصيل عملاء الشهر</h3>
+                    <p id="monthClientsModalSub" class="text-xs font-bold text-slate-500 mt-0.5"></p>
+                </div>
+                <button type="button" onclick="closeMonthClientsModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="max-h-80 overflow-y-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                    <thead class="bg-slate-50 text-slate-600 font-extrabold border-b border-slate-200 sticky top-0">
+                        <tr>
+                            <th class="py-3 px-4">#</th>
+                            <th class="py-3 px-3">اسم العميل</th>
+                            <th class="py-3 px-3">الموظف</th>
+                            <th class="py-3 px-3 text-center">العملية</th>
+                            <th class="py-3 px-3 text-center">الفتحات</th>
+                            <th class="py-3 px-3 text-center">المساحة (م²)</th>
+                            <th class="py-3 px-3">الحالة</th>
+                            <th class="py-3 px-4">التاريخ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="monthClientsModalBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 7. البرمجة والمنطق الكامل للمنظومة والربط السحابي                     -->
+    <!-- ===================================================================== -->
+    <script>
+        // إعدادات مشروع Firebase المدمجة مباشرة
+        const firebaseConfig = {
+            apiKey: "AIzaSyAc880DPqRx3pzuqMc_YhY6UxO5DnWzvDo",
+            authDomain: "hamdy-haroun.firebaseapp.com",
+            databaseURL: "https://hamdy-haroun-default-rtdb.firebaseio.com",
+            projectId: "hamdy-haroun",
+            storageBucket: "hamdy-haroun.firebasestorage.app",
+            messagingSenderId: "423181542047",
+            appId: "1:423181542047:web:56569404b4eeab43ebf8aa",
+            measurementId: "G-WNHDYMTN78"
+        };
+
+        const PROFILES = {
+            'هدى': { name: 'هدى', code: '#H1', letter: 'هـ', avatarClass: 'bg-pink-600', pillClass: 'bg-pink-50 text-pink-700 border-pink-200', isManager: false },
+            'يوسف': { name: 'يوسف', code: '#Y2', letter: 'ي', avatarClass: 'bg-sky-600', pillClass: 'bg-sky-50 text-sky-700 border-sky-200', isManager: false },
+            'إيمان': { name: 'إيمان', code: '#E3', letter: 'إ', avatarClass: 'bg-emerald-600', pillClass: 'bg-emerald-50 text-emerald-700 border-emerald-200', isManager: false },
+            'م. حمدي هارون': { name: 'م. حمدي هارون', code: '#M0', letter: 'ح', avatarClass: 'bg-[#F59E0B] text-[#0F172A]', pillClass: 'bg-amber-50 text-amber-900 border-amber-300', isManager: true }
+        };
+
+        const EMPLOYEES_LIST = ['هدى', 'يوسف', 'إيمان'];
+
+        let activeProfileName = null;
+        let records = [];
+        let notifications = [];
+        let staffScope = 'date'; // 'date' | 'all'
+        let mgrEmployeeFilter = 'all';
+        let firebaseDb = null;
+        let hasLoadedInitialNotifications = false;
+        let shownToastIds = new Set();
+
+        const LS_RECORDS_KEY = 'hamdy_haroun_records_v3';
+        const LS_NOTIFS_KEY = 'hamdy_haroun_notifs_v3';
+        const LS_READ_MAP_KEY = 'hamdy_haroun_read_map_v3';
+
+        // دوال مساعدة للتاريخ والأرقام والنصوص العربية
+        function getTodayISO() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function normalizeArabic(text) {
+            return String(text || '')
+                .trim()
+                .toLowerCase()
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .replace(/\s+/g, ' ');
+        }
+
+        function formatArea(val) {
+            const num = Number(val) || 0;
+            return Number.isInteger(num) ? String(num) : num.toFixed(2).replace(/\.?0+$/, '');
+        }
+
+        function formatArabicDate(isoStr) {
+            if (!isoStr) return '-';
+            const [y, m, d] = isoStr.split('-').map(Number);
+            const dateObj = new Date(y, (m || 1) - 1, d || 1);
+            return dateObj.toLocaleDateString('ar-EG', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function formatMonthYearLabel(ym) {
+            if (!ym) return '-';
+            const [y, m] = ym.split('-').map(Number);
+            const dateObj = new Date(y, (m || 1) - 1, 1);
+            return dateObj.toLocaleDateString('ar-EG', { month: 'long', year: 'numeric' });
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // =========================================================================
+        // 1. الدخول الفوري والتنقل بين شاشة الأسماء وواجهة العمل
+        // =========================================================================
+        function enterProfile(name) {
+            const prof = PROFILES[name];
+            if (!prof) return;
+
+            activeProfileName = name;
+            document.getElementById('loginScreen').classList.add('hidden');
+            const workspace = document.getElementById('appWorkspace');
+            workspace.classList.remove('hidden');
+            workspace.classList.add('flex');
+
+            // تحديث الشريط العلوي
+            const avatar = document.getElementById('activeUserAvatar');
+            avatar.className = `w-7 h-7 rounded-xl ${prof.avatarClass} font-black text-xs flex items-center justify-center`;
+            avatar.textContent = prof.letter;
+            document.getElementById('activeUserName').textContent = prof.name;
+            document.getElementById('activeUserCode').textContent = prof.code;
+
+            if (prof.isManager) {
+                document.getElementById('staffView').classList.add('hidden');
+                document.getElementById('managerView').classList.remove('hidden');
+                const mgrDateInput = document.getElementById('mgrSelectedDate');
+                if (!mgrDateInput.value) mgrDateInput.value = getTodayISO();
+                switchManagerTab('daily');
+            } else {
+                document.getElementById('managerView').classList.add('hidden');
+                document.getElementById('staffView').classList.remove('hidden');
+                document.getElementById('staffWelcomeTitle').textContent = `أهلاً بك يا ${prof.name} (${prof.code})`;
+                const staffDateInput = document.getElementById('staffSelectedDate');
+                if (!staffDateInput.value) staffDateInput.value = getTodayISO();
+                renderStaffDashboard();
+            }
+
+            updateUnreadBadge();
+        }
+
+        function switchBackToLogin() {
+            activeProfileName = null;
+            document.getElementById('appWorkspace').classList.add('hidden');
+            document.getElementById('appWorkspace').classList.remove('flex');
+            document.getElementById('loginScreen').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // 2. المزامنة السحابية مع Firebase + النسخة الاحتياطية في localStorage
+        // =========================================================================
+        function loadLocalBackup() {
+            try {
+                const r = localStorage.getItem(LS_RECORDS_KEY);
+                records = r ? JSON.parse(r) : [];
+                const n = localStorage.getItem(LS_NOTIFS_KEY);
+                notifications = n ? JSON.parse(n) : [];
+            } catch (e) {
+                records = [];
+                notifications = [];
+            }
+        }
+
+        function saveLocalBackup() {
+            try {
+                localStorage.setItem(LS_RECORDS_KEY, JSON.stringify(records));
+                localStorage.setItem(LS_NOTIFS_KEY, JSON.stringify(notifications));
+            } catch (e) { console.warn(e); }
+        }
+
+        function setCloudIndicator(online) {
+            const loginBadge = document.getElementById('loginCloudBadge');
+            const loginDot = document.getElementById('loginCloudDot');
+            const loginText = document.getElementById('loginCloudText');
+            const appStatus = document.getElementById('appCloudStatus');
+
+            if (online) {
+                if (loginBadge) loginBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-center shrink-0';
+                if (loginDot) loginDot.className = 'w-2 h-2 rounded-full bg-[#10B981]';
+                if (loginText) loginText.textContent = 'متصل بالسحابة 🟢';
+                if (appStatus) {
+                    appStatus.textContent = 'متصل بالسحابة 🟢';
+                    appStatus.className = 'text-[11px] font-bold text-emerald-400';
+                }
+            } else {
+                if (loginBadge) loginBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-extrabold bg-amber-50 text-amber-800 border border-amber-200 self-start sm:self-center shrink-0';
+                if (loginDot) loginDot.className = 'w-2 h-2 rounded-full bg-[#F59E0B]';
+                if (loginText) loginText.textContent = 'وضع محلي (يعمل بدون إنترنت)';
+                if (appStatus) {
+                    appStatus.textContent = 'وضع محلي تلقائي 🟡';
+                    appStatus.className = 'text-[11px] font-bold text-amber-400';
+                }
+            }
+        }
+
+        function persistToCloudAndLocal() {
+            saveLocalBackup();
+            if (!firebaseDb) return;
+
+            const recordsMap = {};
+            records.forEach(item => { if (item && item.id) recordsMap[item.id] = item; });
+
+            const notifsMap = {};
+            notifications.forEach(item => { if (item && item.id) notifsMap[item.id] = item; });
+
+            firebaseDb.ref('records').set(recordsMap).catch(() => setCloudIndicator(false));
+            firebaseDb.ref('notifications').set(notifsMap).catch(() => setCloudIndicator(false));
+        }
+
+        function initFirebase() {
+            if (typeof firebase === 'undefined') {
+                setCloudIndicator(false);
+                return;
+            }
+            try {
+                if (!firebase.apps.length) {
+                    firebase.initializeApp(firebaseConfig);
+                }
+                firebaseDb = firebase.database();
+
+                firebaseDb.ref('.info/connected').on('value', snap => {
+                    setCloudIndicator(Boolean(snap.val()));
+                });
+
+                // مزامنة السجلات لحظياً
+                firebaseDb.ref('records').on('value', snap => {
+                    const val = snap.val();
+                    records = val
+                        ? (Array.isArray(val) ? val.filter(Boolean) : Object.values(val).filter(Boolean))
+                        : [];
+                    saveLocalBackup();
+                    refreshCurrentView();
+                }, () => setCloudIndicator(false));
+
+                // مزامنة التنبيهات الجماعية لحظياً
+                firebaseDb.ref('notifications').on('value', snap => {
+                    const val = snap.val();
+                    const incoming = val
+                        ? (Array.isArray(val) ? val.filter(Boolean) : Object.values(val).filter(Boolean))
+                        : [];
+
+                    if (!hasLoadedInitialNotifications) {
+                        incoming.forEach(n => { if (n && n.id) shownToastIds.add(n.id); });
+                        hasLoadedInitialNotifications = true;
+                    } else {
+                        const today = getTodayISO();
+                        const freshNotifs = incoming
+                            .filter(n => n && n.id && !shownToastIds.has(n.id) && n.date === today)
+                            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                        freshNotifs.forEach(n => {
+                            shownToastIds.add(n.id);
+                            showToast(n.type === 'target5' ? 'gold' : 'rose', n.message);
+                        });
+                    }
+
+                    notifications = incoming;
+                    saveLocalBackup();
+                    updateUnreadBadge();
+                    if (!document.getElementById('alertsModal').classList.contains('hidden')) {
+                        renderAlertsList();
+                    }
+                }, () => setCloudIndicator(false));
+            } catch (e) {
+                setCloudIndicator(false);
+            }
+        }
+
+        function refreshCurrentView() {
+            if (!activeProfileName) return;
+            if (PROFILES[activeProfileName]?.isManager) {
+                renderManagerDashboard();
+            } else {
+                renderStaffDashboard();
+            }
+            updateUnreadBadge();
+        }
+
+        // =========================================================================
+        // 3. منطق التسجيل السريع والتحضير الذكي (تلقائية التنفيذ)
+        // =========================================================================
+        function updateEntryFormUI() {
+            const type = document.querySelector('input[name="recordType"]:checked')?.value || 'مقايسة';
+            const btn = document.getElementById('entrySubmitBtn');
+            const label = document.getElementById('entrySubmitLabel');
+            const areaCol = document.getElementById('entryAreaCol');
+            const areaInput = document.getElementById('entryArea');
+            const clientCol = document.getElementById('entryClientCol');
+            const openingsCol = document.getElementById('entryOpeningsCol');
+            const submitCol = document.getElementById('entrySubmitCol');
+
+            if (type === 'تحضير') {
+                // إخفاء خانة المساحة الكلية (م²) وتفريغ قيمتها المؤقتة في التحضير
+                if (areaCol) areaCol.style.display = 'none';
+                if (areaInput) areaInput.value = '';
+                if (clientCol) clientCol.className = 'sm:col-span-6 transition-all';
+                if (openingsCol) openingsCol.className = 'sm:col-span-3 transition-all';
+                if (submitCol) submitCol.className = 'sm:col-span-3 transition-all';
+
+                btn.className = 'w-full py-2.5 px-4 rounded-2xl bg-[#10B981] hover:bg-emerald-600 text-white font-extrabold text-sm shadow transition flex items-center justify-center gap-2 cursor-pointer';
+                label.textContent = 'حفظ التحضير (تنفيذ تلقائي)';
+            } else {
+                // إظهار خانة المساحة الكلية (م²) في المقايسة
+                if (areaCol) areaCol.style.display = '';
+                if (clientCol) clientCol.className = 'sm:col-span-5 transition-all';
+                if (openingsCol) openingsCol.className = 'sm:col-span-2 transition-all';
+                if (submitCol) submitCol.className = 'sm:col-span-3 transition-all';
+
+                btn.className = 'w-full py-2.5 px-4 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-[#F59E0B] font-extrabold text-sm shadow transition flex items-center justify-center gap-2 cursor-pointer';
+                label.textContent = 'حفظ المقايسة';
+            }
+        }
+
+        function submitStaffRecord(e) {
+            e.preventDefault();
+            if (!activeProfileName || PROFILES[activeProfileName]?.isManager) return;
+
+            const type = document.querySelector('input[name="recordType"]:checked')?.value || 'مقايسة';
+            const clientName = document.getElementById('entryClientName').value.trim();
+            const openings = parseInt(document.getElementById('entryOpenings').value, 10) || 0;
+            const areaRaw = parseFloat(document.getElementById('entryArea').value);
+            const area = (type === 'مقايسة' && !isNaN(areaRaw) && areaRaw >= 0) ? Math.round(areaRaw * 100) / 100 : 0;
+            const selectedDate = document.getElementById('staffSelectedDate').value || getTodayISO();
+
+            if (!clientName || openings < 1) return;
+
+            const normClient = normalizeArabic(clientName);
+
+            if (type === 'تحضير') {
+                // البحث عن مقايسة مفتوحة (غير منفذة) لنفس العميل لدى أي موظف
+                const openEst = records.find(r =>
+                    r.type === 'مقايسة' &&
+                    !r.executed &&
+                    normalizeArabic(r.clientName) === normClient
+                );
+
+                if (openEst) {
+                    // الإبقاء على المساحة الكلية الأصلية للمقايسة دون تعديل وتعيينها كمنفذة لصاحبها الأصلي
+                    openEst.executed = true;
+                    openEst.executedDate = selectedDate;
+                    openEst.preparedBy = activeProfileName;
+
+                    // تسجيل حركة التحضير للموظف الذي قام بالتحضير مع وسمها كمنفذة لصالح صاحبها الأصلي
+                    const prepRecord = {
+                        id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                        employee: activeProfileName,
+                        creditTo: openEst.employee,
+                        clientName: openEst.clientName,
+                        type: 'تحضير',
+                        openings: openings,
+                        area: 0,
+                        date: selectedDate,
+                        executed: true,
+                        executedDate: selectedDate,
+                        linkedEstimationId: openEst.id,
+                        createdAt: Date.now()
+                    };
+                    records.unshift(prepRecord);
+
+                    persistToCloudAndLocal();
+                    renderStaffDashboard();
+                    showToast('emerald', `تم تنفيذ مقايسة (${openEst.clientName}) ✅ لصالح ${openEst.employee} تلقائياً!`);
+                    checkOverFiveTarget(openEst.employee, selectedDate);
+                } else {
+                    // تحضير مباشر لعميل جديد ليس له مقايسة سابقة -> يُسجل بمساحة 0 وحالة "تم التنفيذ ✅"
+                    const newPrep = {
+                        id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                        employee: activeProfileName,
+                        creditTo: activeProfileName,
+                        clientName: clientName,
+                        type: 'تحضير',
+                        openings: openings,
+                        area: 0,
+                        date: selectedDate,
+                        executed: true,
+                        executedDate: selectedDate,
+                        createdAt: Date.now()
+                    };
+                    records.unshift(newPrep);
+
+                    persistToCloudAndLocal();
+                    renderStaffDashboard();
+                    showToast('emerald', `تم تسجيل التحضير للعميل (${clientName}) بحالة تم التنفيذ ✅`);
+                    checkOverFiveTarget(activeProfileName, selectedDate);
+                }
+            } else {
+                // تسجيل مقايسة جديدة
+                const newEst = {
+                    id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    employee: activeProfileName,
+                    creditTo: activeProfileName,
+                    clientName: clientName,
+                    type: 'مقايسة',
+                    openings: openings,
+                    area: area,
+                    date: selectedDate,
+                    executed: false,
+                    createdAt: Date.now()
+                };
+                records.unshift(newEst);
+
+                persistToCloudAndLocal();
+                renderStaffDashboard();
+                showToast('navy', `تم حفظ المقايسة للعميل (${clientName}) بنجاح.`);
+            }
+
+            // تفريغ الحقول بعد الحفظ
+            document.getElementById('entryClientName').value = '';
+            document.getElementById('entryOpenings').value = '';
+            document.getElementById('entryArea').value = '';
+            document.getElementById('entryClientName').focus();
+        }
+
+        function toggleRecordExecuted(recId) {
+            const rec = records.find(r => r.id === recId);
+            if (!rec) return;
+
+            rec.executed = !rec.executed;
+            const targetDate = document.getElementById('staffSelectedDate')?.value || rec.date || getTodayISO();
+            rec.executedDate = rec.executed ? targetDate : null;
+
+            persistToCloudAndLocal();
+            refreshCurrentView();
+
+            if (rec.executed) {
+                const owner = rec.creditTo || rec.employee;
+                showToast('emerald', `تم تأكيد تنفيذ مقايسة (${rec.clientName}) ✅`);
+                checkOverFiveTarget(owner, rec.executedDate);
+            }
+        }
+
+        function deleteRecordById(recId) {
+            const idx = records.findIndex(r => r.id === recId);
+            if (idx === -1) return;
+            records.splice(idx, 1);
+            persistToCloudAndLocal();
+            refreshCurrentView();
+            showToast('rose', 'تم حذف السجل بنجاح.');
+        }
+
+        // =========================================================================
+        // 4. نظام التنبيهات الجماعية للجميع (فوق 5 مقايسات + الساعة 5:00 م)
+        // =========================================================================
+        function getExecutedCountForEmployeeOnDate(empName, dateStr) {
+            // احتساب المقايسات المنفذة لصالح الموظف + التحضيرات المباشرة التي ليس لها مقايسة سابقة
+            return records.filter(r => {
+                const owner = r.creditTo || r.employee;
+                const execDate = r.executedDate || r.date;
+                if (owner !== empName || !r.executed || execDate !== dateStr) return false;
+                if (r.type === 'تحضير' && r.linkedEstimationId) return false; // منع الازدواج مع المقايسة الأصلية المغلقة
+                return true;
+            }).length;
+        }
+
+        function checkOverFiveTarget(empName, dateStr) {
+            if (!EMPLOYEES_LIST.includes(empName)) return;
+            const today = getTodayISO();
+            if (dateStr !== today) return;
+
+            const execCount = getExecutedCountForEmployeeOnDate(empName, today);
+            // عند تجاوز 5 مقايسات منفذة في نفس اليوم (من المقايسة المنفذة الـ 6 فما فوق)
+            if (execCount <= 5) return;
+
+            const notifId = `over5_${empName}_${today}`;
+            const msg = `الشيش اترفع والسقف طار 🚀 ${empName} كسر حاجز الـ 5 مقايسات منفذة النهاردة ووصل لـ ${execCount}.. اللي بعده!`;
+
+            const existing = notifications.find(n => n.id === notifId);
+            if (!existing) {
+                const newNotif = {
+                    id: notifId,
+                    type: 'target5',
+                    employee: empName,
+                    count: execCount,
+                    date: today,
+                    message: msg,
+                    createdAt: Date.now()
+                };
+                shownToastIds.add(notifId);
+                notifications.unshift(newNotif);
+                persistToCloudAndLocal();
+                updateUnreadBadge();
+                showToast('gold', msg);
+            } else if ((existing.count || 0) < execCount) {
+                existing.count = execCount;
+                existing.message = msg;
+                existing.createdAt = Date.now();
+                persistToCloudAndLocal();
+                updateUnreadBadge();
+                showToast('gold', msg);
+            }
+        }
+
+        function runFivePmCheck(manualTrigger = false) {
+            const now = new Date();
+            if (!manualTrigger && now.getHours() < 17) return;
+
+            const today = getTodayISO();
+            const inactiveEmployees = [];
+            let addedNew = false;
+
+            EMPLOYEES_LIST.forEach(emp => {
+                const hasActivityToday = records.some(r => r.employee === emp && r.date === today);
+                if (!hasActivityToday) {
+                    inactiveEmployees.push(emp);
+                    const notifId = `fivepm_${emp}_${today}`;
+                    const msg = `الساعة جت 5 يا شباب ⏰ ولسه صفحة ${emp} النهاردة بيضا.. يلا نلحق نسجل قبل اليوم ما يقفل!`;
+
+                    if (!notifications.some(n => n.id === notifId)) {
+                        shownToastIds.add(notifId);
+                        notifications.unshift({
+                            id: notifId,
+                            type: 'fivepm',
+                            employee: emp,
+                            date: today,
+                            message: msg,
+                            createdAt: Date.now()
+                        });
+                        addedNew = true;
+                    }
+                }
+            });
+
+            if (addedNew) {
+                persistToCloudAndLocal();
+                updateUnreadBadge();
+            }
+
+            if (manualTrigger || addedNew) {
+                if (inactiveEmployees.length > 0) {
+                    inactiveEmployees.forEach(emp => {
+                        showToast('rose', `الساعة جت 5 يا شباب ⏰ ولسه صفحة ${emp} النهاردة بيضا.. يلا نلحق نسجل قبل اليوم ما يقفل!`);
+                    });
+                } else if (manualTrigger) {
+                    showToast('emerald', 'فحص الساعة 5:00 م: جميع الموظفين (هدى، يوسف، إيمان) سجلوا شغلهم اليوم ✅');
+                }
+            }
+
+            if (!document.getElementById('alertsModal').classList.contains('hidden')) {
+                renderAlertsList();
+            }
+        }
+
+        function getReadNotifIds() {
+            if (!activeProfileName) return new Set();
+            try {
+                const map = JSON.parse(localStorage.getItem(LS_READ_MAP_KEY) || '{}');
+                return new Set(map[activeProfileName] || []);
+            } catch (e) {
+                return new Set();
+            }
+        }
+
+        function markAllNotificationsReadForActiveUser() {
+            if (!activeProfileName) return;
+            try {
+                const map = JSON.parse(localStorage.getItem(LS_READ_MAP_KEY) || '{}');
+                const set = new Set(map[activeProfileName] || []);
+                notifications.forEach(n => { if (n && n.id) set.add(n.id); });
+                map[activeProfileName] = Array.from(set);
+                localStorage.setItem(LS_READ_MAP_KEY, JSON.stringify(map));
+            } catch (e) { console.warn(e); }
+            updateUnreadBadge();
+        }
+
+        function updateUnreadBadge() {
+            const badge = document.getElementById('unreadAlertsBadge');
+            if (!badge || !activeProfileName) return;
+            const readSet = getReadNotifIds();
+            const unreadCount = notifications.filter(n => n && n.id && !readSet.has(n.id)).length;
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function openAlertsModal() {
+            const modal = document.getElementById('alertsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderAlertsList();
+            markAllNotificationsReadForActiveUser();
+        }
+
+        function closeAlertsModal() {
+            const modal = document.getElementById('alertsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderAlertsList() {
+            const container = document.getElementById('alertsModalList');
+            const sorted = [...notifications].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            if (sorted.length === 0) {
+                container.innerHTML = `
+                    <div class="py-10 text-center text-xs font-bold text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+                        لا توجد تنبيهات مسجلة حتى الآن.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = sorted.map(n => {
+                const isTarget = n.type === 'target5';
+                const cardStyle = isTarget
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                    : 'bg-rose-50 border-rose-200 text-rose-950';
+                const iconClass = isTarget ? 'bg-[#10B981] text-white fa-trophy' : 'bg-rose-600 text-white fa-clock';
+                const timeStr = n.createdAt
+                    ? new Date(n.createdAt).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+                    : '';
+
+                return `
+                    <div class="${cardStyle} border rounded-2xl p-4 flex items-start gap-3">
+                        <span class="w-9 h-9 rounded-xl ${iconClass.split(' ').slice(0,2).join(' ')} flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid ${iconClass.split(' ')[2]}"></i>
+                        </span>
+                        <div class="flex-1">
+                            <p class="text-xs sm:text-sm font-extrabold leading-relaxed">${escapeHtml(n.message)}</p>
+                            <span class="text-[10px] font-bold opacity-65 block mt-1">${formatArabicDate(n.date)} ${timeStr ? '• ' + timeStr : ''}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showToast(theme, text) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const styles = {
+                emerald: 'bg-[#0F172A] text-white border-r-4 border-[#10B981]',
+                gold: 'bg-[#0F172A] text-amber-300 border-r-4 border-[#F59E0B]',
+                rose: 'bg-rose-950 text-white border-r-4 border-rose-500',
+                navy: 'bg-[#0F172A] text-white border-r-4 border-sky-400'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `${styles[theme] || styles.navy} pointer-events-auto rounded-2xl p-4 shadow-2xl text-xs sm:text-sm font-extrabold flex items-start justify-between gap-3 fade-in`;
+            toast.innerHTML = `
+                <div class="leading-relaxed">${escapeHtml(text)}</div>
+                <button type="button" onclick="this.parentElement.remove()" class="text-white/60 hover:text-white shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => { if (toast.parentElement) toast.remove(); }, 6500);
+        }
+
+        // =========================================================================
+        // 5. عرض وتحديث لوحة الموظف (هدى / يوسف / إيمان)
+        // =========================================================================
+        function setStaffScope(scope) {
+            staffScope = scope;
+            document.getElementById('stScopeDateBtn').className = scope === 'date'
+                ? 'px-4 py-1.5 rounded-xl text-xs font-extrabold bg-[#0F172A] text-[#F59E0B] transition cursor-pointer'
+                : 'px-4 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:text-[#0F172A] transition cursor-pointer';
+            document.getElementById('stScopeAllBtn').className = scope === 'all'
+                ? 'px-4 py-1.5 rounded-xl text-xs font-extrabold bg-[#0F172A] text-[#F59E0B] transition cursor-pointer'
+                : 'px-4 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:text-[#0F172A] transition cursor-pointer';
+            renderStaffDashboard();
+        }
+
+        function renderStaffDashboard() {
+            if (!activeProfileName || PROFILES[activeProfileName]?.isManager) return;
+
+            const selectedDate = document.getElementById('staffSelectedDate').value || getTodayISO();
+            const searchQuery = normalizeArabic(document.getElementById('staffSearchInput').value);
+
+            // تحديث قائمة الاقتراحات بالعملاء أصحاب المقايسات المفتوحة لتسهيل التحضير
+            const datalist = document.getElementById('openClientsSuggestions');
+            const openClients = records.filter(r => r.type === 'مقايسة' && !r.executed);
+            datalist.innerHTML = openClients.map(r =>
+                `<option value="${escapeHtml(r.clientName)}">${escapeHtml(r.clientName)} (${r.openings} فتحة)</option>`
+            ).join('');
+
+            // سجلات الموظف الخاصة فقط (الخصوصية التامة)
+            const myAllRecords = records.filter(r => r.employee === activeProfileName);
+            const myDateRecords = myAllRecords.filter(r => r.date === selectedDate);
+
+            const estCount = myDateRecords.filter(r => r.type === 'مقايسة').length;
+            const prepCount = myDateRecords.filter(r => r.type === 'تحضير').length;
+            const openingsSum = myDateRecords.reduce((s, r) => s + (Number(r.openings) || 0), 0);
+            const areaSum = myDateRecords.reduce((s, r) => s + (Number(r.area) || 0), 0);
+            const execTodayCount = getExecutedCountForEmployeeOnDate(activeProfileName, selectedDate);
+
+            document.getElementById('stCardEstCount').textContent = estCount;
+            document.getElementById('stCardPrepCount').textContent = prepCount;
+            document.getElementById('stCardOpenings').textContent = openingsSum;
+            document.getElementById('stCardArea').textContent = formatArea(areaSum);
+            document.getElementById('stCardExecCount').textContent = execTodayCount;
+
+            const pct = Math.min(100, Math.round((execTodayCount / 5) * 100));
+            document.getElementById('stTargetBar').style.width = `${pct}%`;
+
+            // تصفية جدول الموظف
+            const tableList = (staffScope === 'date' ? myDateRecords : myAllRecords)
+                .filter(r => !searchQuery || normalizeArabic(r.clientName).includes(searchQuery))
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            const tbody = document.getElementById('staffRecordsTableBody');
+            if (tableList.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-10 text-center text-xs font-bold text-slate-400">
+                            لا توجد سجلات خاصة بك في هذا العرض — أضف مقايسة أو تحضير من النموذج أعلاه.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = tableList.map(rec => {
+                const isPrep = rec.type === 'تحضير';
+                const areaVal = Number(rec.area) || 0;
+                const typeBadge = isPrep
+                    ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-sky-50 text-sky-700 border border-sky-200">تحضير</span>`
+                    : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-100 text-[#0F172A]">مقايسة</span>`;
+
+                const statusBtn = rec.executed
+                    ? `<button type="button" onclick="toggleRecordExecuted('${rec.id}')"
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition cursor-pointer">
+                           <span>تم التنفيذ ✅</span>
+                       </button>`
+                    : `<button type="button" onclick="toggleRecordExecuted('${rec.id}')"
+                           title="اضغط لتحويلها إلى منفذة"
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-[#10B981] hover:text-white transition cursor-pointer">
+                           <span>غير منفذة ⏳</span>
+                       </button>`;
+
+                const creditNote = (isPrep && rec.creditTo && rec.creditTo !== activeProfileName)
+                    ? `<span class="block text-[10px] font-bold text-emerald-700 mt-0.5">نُفّذت لصالح: ${escapeHtml(rec.creditTo)}</span>`
+                    : '';
+
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3.5 px-4 font-extrabold text-[#0F172A]">
+                            ${escapeHtml(rec.clientName)}
+                            ${creditNote}
+                        </td>
+                        <td class="py-3.5 px-3 text-center">${typeBadge}</td>
+                        <td class="py-3.5 px-3 text-center font-black text-[#0F172A]">${rec.openings}</td>
+                        <td class="py-3.5 px-3 text-center font-black text-indigo-700">${areaVal > 0 ? formatArea(areaVal) + ' م²' : '-'}</td>
+                        <td class="py-3.5 px-3 text-xs font-bold text-slate-500">${formatArabicDate(rec.date)}</td>
+                        <td class="py-3.5 px-3">${statusBtn}</td>
+                        <td class="py-3.5 px-4 text-left">
+                            <button type="button" onclick="deleteRecordById('${rec.id}')" title="حذف السجل"
+                                class="w-8 h-8 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 inline-flex items-center justify-center transition cursor-pointer">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 6. لوحة المدير العام (م. حمدي هارون) + التقرير الشهري والتراكمي
+        // =========================================================================
+        function switchManagerTab(tab) {
+            const dailySec = document.getElementById('mgrDailySection');
+            const monthlySec = document.getElementById('mgrMonthlySection');
+            const btnDaily = document.getElementById('mgrTabDaily');
+            const btnMonthly = document.getElementById('mgrTabMonthly');
+
+            if (tab === 'monthly') {
+                dailySec.classList.add('hidden');
+                monthlySec.classList.remove('hidden');
+                btnMonthly.className = 'px-4 py-2 rounded-2xl text-xs font-extrabold bg-[#0F172A] text-[#F59E0B] shadow-xs transition cursor-pointer';
+                btnDaily.className = 'px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+                renderManagerMonthlyReport();
+            } else {
+                monthlySec.classList.add('hidden');
+                dailySec.classList.remove('hidden');
+                btnDaily.className = 'px-4 py-2 rounded-2xl text-xs font-extrabold bg-[#0F172A] text-[#F59E0B] shadow-xs transition cursor-pointer';
+                btnMonthly.className = 'px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+                renderManagerDashboard();
+            }
+        }
+
+        function setMgrEmployeeFilter(emp) {
+            mgrEmployeeFilter = emp;
+            const map = { 'all': 'mgrEmpAll', 'هدى': 'mgrEmpHoda', 'يوسف': 'mgrEmpYoussef', 'إيمان': 'mgrEmpEman' };
+            Object.values(map).forEach(id => {
+                document.getElementById(id)?.classList.remove('ring-2', 'ring-[#0F172A]', 'ring-offset-1');
+            });
+            document.getElementById(map[emp])?.classList.add('ring-2', 'ring-[#0F172A]', 'ring-offset-1');
+            renderManagerDashboard();
+        }
+
+        function renderManagerDashboard() {
+            if (!activeProfileName || !PROFILES[activeProfileName]?.isManager) return;
+
+            const selectedDate = document.getElementById('mgrSelectedDate').value || getTodayISO();
+            document.getElementById('mgrDailyDateLabel').textContent = `التاريخ: ${formatArabicDate(selectedDate)}`;
+
+            const dayRecords = records.filter(r => r.date === selectedDate);
+            const sumEst = dayRecords.filter(r => r.type === 'مقايسة').length;
+            const sumPrep = dayRecords.filter(r => r.type === 'تحضير').length;
+            const sumOpenings = dayRecords.reduce((s, r) => s + (Number(r.openings) || 0), 0);
+            const sumArea = dayRecords.reduce((s, r) => s + (Number(r.area) || 0), 0);
+            const sumExec = EMPLOYEES_LIST.reduce((s, emp) => s + getExecutedCountForEmployeeOnDate(emp, selectedDate), 0);
+
+            document.getElementById('mgrSumEst').textContent = sumEst;
+            document.getElementById('mgrSumPrep').textContent = sumPrep;
+            document.getElementById('mgrSumOpenings').textContent = sumOpenings;
+            document.getElementById('mgrSumArea').textContent = formatArea(sumArea);
+            document.getElementById('mgrSumExec').textContent = sumExec;
+
+            // بطاقات تفصيلية لكل موظف اليوم
+            const cardsGrid = document.getElementById('mgrStaffDailyCards');
+            cardsGrid.innerHTML = EMPLOYEES_LIST.map(emp => {
+                const p = PROFILES[emp];
+                const empRecs = dayRecords.filter(r => r.employee === emp);
+                const est = empRecs.filter(r => r.type === 'مقايسة').length;
+                const prep = empRecs.filter(r => r.type === 'تحضير').length;
+                const op = empRecs.reduce((s, r) => s + (Number(r.openings) || 0), 0);
+                const ar = empRecs.reduce((s, r) => s + (Number(r.area) || 0), 0);
+                const ex = getExecutedCountForEmployeeOnDate(emp, selectedDate);
+
+                return `
+                    <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-9 h-9 rounded-xl ${p.avatarClass} text-white font-black text-sm flex items-center justify-center">${p.letter}</span>
+                                <div>
+                                    <h5 class="font-black text-sm text-white">${p.name} <span class="text-[11px] font-mono text-slate-400">${p.code}</span></h5>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${ex > 5 ? 'bg-amber-400 text-[#0F172A]' : 'bg-emerald-500/20 text-emerald-300'}">
+                                منفذة: ${ex}
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-1.5 text-center">
+                            <div class="bg-slate-900/90 rounded-xl p-2">
+                                <span class="block text-[10px] text-slate-400">مقايسات</span>
+                                <span class="text-sm font-black text-white">${est}</span>
+                            </div>
+                            <div class="bg-slate-900/90 rounded-xl p-2">
+                                <span class="block text-[10px] text-sky-300">تحضيرات</span>
+                                <span class="text-sm font-black text-sky-400">${prep}</span>
+                            </div>
+                            <div class="bg-slate-900/90 rounded-xl p-2">
+                                <span class="block text-[10px] text-amber-300">الفتحات</span>
+                                <span class="text-sm font-black text-[#F59E0B]">${op}</span>
+                            </div>
+                            <div class="bg-slate-900/90 rounded-xl p-2">
+                                <span class="block text-[10px] text-indigo-300">م²</span>
+                                <span class="text-sm font-black text-indigo-300">${formatArea(ar)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // جدول السجلات التفصيلي للمدير
+            const dateScope = document.getElementById('mgrDateScopeSelect').value;
+            const filteredTable = records
+                .filter(r => {
+                    const matchDate = dateScope === 'allDates' || r.date === selectedDate;
+                    const matchEmp = mgrEmployeeFilter === 'all' || r.employee === mgrEmployeeFilter;
+                    return matchDate && matchEmp;
+                })
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            const tbody = document.getElementById('mgrRecordsTableBody');
+            if (filteredTable.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="py-10 text-center text-xs font-bold text-slate-400">
+                            لا توجد سجلات مطابقة للفلتر المحدد.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filteredTable.map(rec => {
+                const p = PROFILES[rec.employee] || PROFILES['هدى'];
+                const isPrep = rec.type === 'تحضير';
+                const areaVal = Number(rec.area) || 0;
+
+                const statusBtn = rec.executed
+                    ? `<button type="button" onclick="toggleRecordExecuted('${rec.id}')"
+                           class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition cursor-pointer">
+                           تم التنفيذ ✅
+                       </button>`
+                    : `<button type="button" onclick="toggleRecordExecuted('${rec.id}')"
+                           class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-[#10B981] hover:text-white transition cursor-pointer">
+                           غير منفذة ⏳
+                       </button>`;
+
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3.5 px-4">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border ${p.pillClass}">${escapeHtml(rec.employee)}</span>
+                        </td>
+                        <td class="py-3.5 px-3 font-extrabold text-[#0F172A]">
+                            ${escapeHtml(rec.clientName)}
+                            ${rec.creditTo && rec.creditTo !== rec.employee ? `<span class="block text-[10px] text-emerald-700">لصالح: ${escapeHtml(rec.creditTo)}</span>` : ''}
+                        </td>
+                        <td class="py-3.5 px-3 text-center">
+                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${isPrep ? 'bg-sky-50 text-sky-700' : 'bg-slate-100 text-slate-800'}">${rec.type}</span>
+                        </td>
+                        <td class="py-3.5 px-3 text-center font-black">${rec.openings}</td>
+                        <td class="py-3.5 px-3 text-center font-black text-indigo-700">${areaVal > 0 ? formatArea(areaVal) + ' م²' : '-'}</td>
+                        <td class="py-3.5 px-3 text-xs font-bold text-slate-500">${formatArabicDate(rec.date)}</td>
+                        <td class="py-3.5 px-3">${statusBtn}</td>
+                        <td class="py-3.5 px-4 text-left">
+                            <button type="button" onclick="deleteRecordById('${rec.id}')" title="حذف السجل"
+                                class="w-8 h-8 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 inline-flex items-center justify-center transition cursor-pointer">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // التقرير الشهري والتراكمي الرأسي المرتب بالشهور والسنوات
+        function renderManagerMonthlyReport() {
+            const tbody = document.getElementById('mgrMonthlyVerticalBody');
+            const monthsSet = new Set();
+            records.forEach(r => {
+                if (r.date && r.date.length >= 7) monthsSet.add(r.date.slice(0, 7));
+            });
+
+            if (monthsSet.size === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="py-10 text-center text-xs font-bold text-slate-400">
+                            لا توجد سجلات شهرية مسجلة حتى الآن.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const sortedMonths = Array.from(monthsSet).sort((a, b) => b.localeCompare(a));
+            let html = '';
+            let grandEst = 0, grandPrep = 0, grandOpenings = 0, grandArea = 0, grandExec = 0;
+
+            sortedMonths.forEach(ym => {
+                const monthRecs = records.filter(r => r.date && r.date.startsWith(ym));
+                let mEst = 0, mPrep = 0, mOpenings = 0, mArea = 0, mExec = 0;
+
+                EMPLOYEES_LIST.forEach((emp, idx) => {
+                    const empRecs = monthRecs.filter(r => r.employee === emp);
+                    const est = empRecs.filter(r => r.type === 'مقايسة').length;
+                    const prep = empRecs.filter(r => r.type === 'تحضير').length;
+                    const op = empRecs.reduce((s, r) => s + (Number(r.openings) || 0), 0);
+                    const ar = empRecs.reduce((s, r) => s + (Number(r.area) || 0), 0);
+                    const ex = monthRecs.filter(r => (r.creditTo || r.employee) === emp && r.executed && !(r.type === 'تحضير' && r.linkedEstimationId)).length;
+
+                    mEst += est; mPrep += prep; mOpenings += op; mArea += ar; mExec += ex;
+                    const p = PROFILES[emp];
+
+                    html += `
+                        <tr class="hover:bg-slate-50 transition">
+                            ${idx === 0 ? `<td rowspan="4" class="py-3.5 px-4 font-black text-[#0F172A] bg-slate-50/80 border-l border-slate-200 align-top">${formatMonthYearLabel(ym)}</td>` : ''}
+                            <td class="py-3 px-3">
+                                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold border ${p.pillClass}">${emp}</span>
+                            </td>
+                            <td class="py-3 px-3 text-center font-black">${est}</td>
+                            <td class="py-3 px-3 text-center font-black text-sky-700">${prep}</td>
+                            <td class="py-3 px-3 text-center font-black text-amber-700">${op}</td>
+                            <td class="py-3 px-3 text-center font-black text-indigo-700">${formatArea(ar)} م²</td>
+                            <td class="py-3 px-3 text-center font-black text-[#10B981]">${ex}</td>
+                            <td class="py-3 px-4 text-center">
+                                <button type="button" onclick="openMonthClientsModal('${ym}', '${emp}')"
+                                    class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-[#0F172A] text-[#0F172A] hover:text-[#F59E0B] text-[11px] font-extrabold transition cursor-pointer">
+                                    عرض تفاصيل العملاء
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                grandEst += mEst; grandPrep += mPrep; grandOpenings += mOpenings; grandArea += mArea; grandExec += mExec;
+
+                // صف إجمالي الشهر
+                html += `
+                    <tr class="bg-amber-50/70 font-black border-b-2 border-slate-300">
+                        <td class="py-3 px-3 text-amber-950">إجمالي ${formatMonthYearLabel(ym)}</td>
+                        <td class="py-3 px-3 text-center">${mEst}</td>
+                        <td class="py-3 px-3 text-center text-sky-800">${mPrep}</td>
+                        <td class="py-3 px-3 text-center text-amber-800">${mOpenings}</td>
+                        <td class="py-3 px-3 text-center text-indigo-800">${formatArea(mArea)} م²</td>
+                        <td class="py-3 px-3 text-center text-emerald-700">${mExec}</td>
+                        <td class="py-3 px-4 text-center">
+                            <button type="button" onclick="openMonthClientsModal('${ym}', 'all')"
+                                class="px-3 py-1 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-[#F59E0B] text-[11px] font-extrabold transition cursor-pointer">
+                                عرض تفاصيل العملاء
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // صف الإجمالي التراكمي العام لكل الشهور
+            html += `
+                <tr class="bg-[#0F172A] text-white font-black">
+                    <td colspan="2" class="py-4 px-4 text-[#F59E0B] text-sm">الإجمالي التراكمي العام (منذ البداية)</td>
+                    <td class="py-4 px-3 text-center text-base">${grandEst}</td>
+                    <td class="py-4 px-3 text-center text-base text-sky-400">${grandPrep}</td>
+                    <td class="py-4 px-3 text-center text-base text-[#F59E0B]">${grandOpenings}</td>
+                    <td class="py-4 px-3 text-center text-base text-indigo-300">${formatArea(grandArea)} م²</td>
+                    <td class="py-4 px-3 text-center text-base text-[#10B981]">${grandExec}</td>
+                    <td class="py-4 px-4 text-center text-xs text-slate-300">${records.length} حركة</td>
+                </tr>
+            `;
+
+            tbody.innerHTML = html;
+        }
+
+        function openMonthClientsModal(ym, empFilter) {
+            const list = records
+                .filter(r => r.date && r.date.startsWith(ym) && (empFilter === 'all' || r.employee === empFilter))
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            document.getElementById('monthClientsModalTitle').textContent = empFilter === 'all'
+                ? `تفاصيل عملاء شهر ${formatMonthYearLabel(ym)} — جميع الفريق`
+                : `تفاصيل عملاء ${empFilter} — ${formatMonthYearLabel(ym)}`;
+            document.getElementById('monthClientsModalSub').textContent = `إجمالي السجلات: ${list.length}`;
+
+            const tbody = document.getElementById('monthClientsModalBody');
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-xs font-bold text-slate-400">لا توجد سجلات في هذا الشهر.</td></tr>`;
+            } else {
+                tbody.innerHTML = list.map((r, i) => `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-2.5 px-4 font-bold text-slate-400">${i + 1}</td>
+                        <td class="py-2.5 px-3 font-extrabold text-[#0F172A]">${escapeHtml(r.clientName)}</td>
+                        <td class="py-2.5 px-3 font-bold">${escapeHtml(r.employee)}</td>
+                        <td class="py-2.5 px-3 text-center">${escapeHtml(r.type)}</td>
+                        <td class="py-2.5 px-3 text-center font-black">${r.openings}</td>
+                        <td class="py-2.5 px-3 text-center font-black text-indigo-700">${(Number(r.area) > 0) ? formatArea(r.area) + ' م²' : '-'}</td>
+                        <td class="py-2.5 px-3 text-xs font-extrabold ${r.executed ? 'text-emerald-700' : 'text-amber-700'}">${r.executed ? 'تم التنفيذ ✅' : 'غير منفذة ⏳'}</td>
+                        <td class="py-2.5 px-4 text-xs text-slate-500">${formatArabicDate(r.date)}</td>
+                    </tr>
+                `).join('');
+            }
+
+            const modal = document.getElementById('monthClientsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMonthClientsModal() {
+            const modal = document.getElementById('monthClientsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =========================================================================
+        // 7. أدوات التصدير والمشاركة للمدير (صورة PNG + ملف Excel .csv)
+        // =========================================================================
+        function saveDailyReportImage() {
+            const box = document.getElementById('dailyReportCaptureBox');
+            const btn = document.getElementById('btnSaveReportImg');
+            if (!box || typeof html2canvas === 'undefined') return;
+
+            const oldHtml = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>جاري تجهيز الصورة...</span>`;
+            btn.disabled = true;
+
+            const dateStr = document.getElementById('mgrSelectedDate').value || getTodayISO();
+
+            html2canvas(box, { backgroundColor: '#0F172A', scale: 2 }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `تقرير_اخوة_حمدي_هارون_${dateStr}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                btn.innerHTML = oldHtml;
+                btn.disabled = false;
+                showToast('emerald', 'تم حفظ صورة التقرير اليومي بنجاح 📸');
+            }).catch(() => {
+                btn.innerHTML = oldHtml;
+                btn.disabled = false;
+                showToast('rose', 'تعذر حفظ الصورة، حاول مرة أخرى.');
+            });
+        }
+
+        function exportRecordsToCsv() {
+            const headers = ['الموظف', 'اسم العميل', 'نوع العملية', 'عدد الفتحات', 'المساحة الكلية (م²)', 'التاريخ', 'حالة التنفيذ', 'صاحب التنفيذ الأصلي'];
+            const rows = records.map(r => [
+                r.employee || '',
+                r.clientName || '',
+                r.type || '',
+                r.openings || 0,
+                Number(r.area) || 0,
+                r.date || '',
+                r.executed ? 'تم التنفيذ' : 'غير منفذة',
+                r.creditTo || r.employee || ''
+            ]);
+
+            const csvContent = '\uFEFF' + [headers, ...rows]
+                .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+                .join('\r\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `سجلات_شركة_اخوة_حمدي_هارون_${getTodayISO()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            showToast('emerald', 'تم تصدير ملف Excel (.csv) بنجاح ✅');
+        }
+
+        // =========================================================================
+        // 8. بدء التشغيل التلقائي عند فتح الصفحة
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadLocalBackup();
+            initFirebase();
+
+            // فحص تلقائي للساعة 5:00 مساءً عند الفتح وكل دقيقة
+            setTimeout(() => runFivePmCheck(false), 2500);
+            setInterval(() => runFivePmCheck(false), 60000);
+        });
+    </script>
+</body>
+</html>
